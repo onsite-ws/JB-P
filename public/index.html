@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Tienda en línea de JOY BOX: crocs y accesorios. Pide en línea y recoge o recibe en tu casa." />
+    <title>JOY BOX | Tienda en línea</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+    <!-- ================= Encabezado ================= -->
+    <header class="encabezado">
+      <div class="encabezado-fila">
+        <a class="marca" href="./" aria-label="JOY BOX, ir al inicio">
+          <svg class="marca-icono" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="currentColor" />
+            <path d="M8.5 15.5c1.4 4.2 3.8 6.2 7.5 6.2s6.1-2 7.5-6.2" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <span class="marca-nombre">JOY BOX</span>
+        </a>
+
+        <form class="buscador" id="form-buscar" role="search">
+          <label class="sr-only" for="buscar">Buscar productos</label>
+          <svg class="buscador-lupa" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.5 4.5" />
+          </svg>
+          <input id="buscar" type="search" placeholder="Buscar productos" autocomplete="off" maxlength="80" />
+        </form>
+
+        <nav class="acciones" aria-label="Pedido">
+          <button type="button" class="enlace-boton" id="btn-seguimiento">Rastrear pedido</button>
+          <button type="button" class="btn-carrito" id="btn-carrito" aria-label="Abrir carrito">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h7.7a1.5 1.5 0 0 0 1.5-1.1L19.5 8H6.2" />
+              <circle cx="9.5" cy="19.5" r="1.2" />
+              <circle cx="16.5" cy="19.5" r="1.2" />
+            </svg>
+            <span class="btn-carrito-texto">Carrito</span>
+            <span class="cuenta" id="carrito-cuenta" hidden>0</span>
+          </button>
+        </nav>
+      </div>
+
+      <nav class="categorias" id="categorias" aria-label="Categorías" hidden></nav>
+    </header>
+
+    <main id="contenido">
+      <!-- ================= Banners ================= -->
+      <section class="banners" id="banners" aria-roledescription="carrusel" aria-label="Promociones" hidden>
+        <div class="banners-ventana">
+          <ul class="banners-pista" id="banners-pista"></ul>
+        </div>
+        <button type="button" class="banners-flecha banners-anterior" id="banner-anterior" aria-label="Promoción anterior">‹</button>
+        <button type="button" class="banners-flecha banners-siguiente" id="banner-siguiente" aria-label="Promoción siguiente">›</button>
+        <div class="banners-control">
+          <div class="banners-puntos" id="banners-puntos"></div>
+          <button type="button" class="banners-pausa" id="banner-pausa" aria-label="Pausar el cambio automático de promociones" aria-pressed="false">
+            <svg class="icono-pausa" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2v10M10.5 2v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" /></svg>
+            <svg class="icono-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6L11.5 7z" fill="currentColor" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= Cómo recibes tu pedido ================= -->
+      <section class="servicios" id="servicios" aria-label="Cómo recibes tu pedido" hidden>
+        <ul>
+          <li>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="m3 7.5 9 4.5 9-4.5M12 12v9" /></svg>
+            <p><strong>Envío a domicilio</strong><span id="serv-envio"></span></p>
+          </li>
+          <li id="serv-pickup-item">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+            <p><strong>Pick Up</strong><span id="serv-pickup"></span></p>
+          </li>
+          <li>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z" /><path d="M9 9h6M9 13h4" /></svg>
+            <p><strong>Rastrea tu pedido</strong><span>Con tu código y tu teléfono</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ================= Catálogo ================= -->
+      <section class="catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+        <div class="catalogo-cabecera">
+          <div>
+            <h1 id="titulo-catalogo">Todos los productos</h1>
+            <p class="catalogo-cuenta" id="catalogo-cuenta"></p>
+          </div>
+          <div class="ordenar">
+            <label for="orden">Ordenar por</label>
+            <select id="orden" class="select">
+              <option value="nuevos">Más recientes</option>
+              <option value="precio-asc">Precio: de menor a mayor</option>
+              <option value="precio-desc">Precio: de mayor a menor</option>
+              <option value="nombre">Nombre (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="estado" id="estado-catalogo" role="status">Cargando productos…</p>
+        <ul class="productos" id="productos" aria-busy="true">
+          <li class="esqueleto" aria-hidden="true"></li><li class="esqueleto" aria-hidden="true"></li>
+          <li class="esqueleto" aria-hidden="true"></li><li class="esqueleto" aria-hidden="true"></li>
+          <li class="esqueleto" aria-hidden="true"></li><li class="esqueleto" aria-hidden="true"></li>
+          <li class="esqueleto" aria-hidden="true"></li><li class="esqueleto" aria-hidden="true"></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="pie-fila">
+        <p class="pie-marca"><span class="marca-nombre">JOY BOX</span><span>Pides en línea y nuestro equipo confirma tu pedido contigo.</span></p>
+        <nav class="pie-enlaces" aria-label="Ayuda">
+          <button type="button" class="enlace-boton" id="pie-seguimiento">Rastrear pedido</button>
+          <a id="pie-whatsapp" class="pie-enlace" target="_blank" rel="noopener noreferrer" hidden>Escríbenos por WhatsApp</a>
+        </nav>
+      </div>
+      <p class="pie-copy">© JOY BOX</p>
+    </footer>
+
+    <!-- Avisos breves ("Agregado al carrito") -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- ================= Detalle de producto ================= -->
+    <dialog id="dlg-producto" class="dlg dlg-ancho" aria-labelledby="producto-titulo">
+      <div class="dlg-cuerpo">
+        <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+        <div class="detalle">
+          <div class="detalle-galeria">
+            <div class="detalle-foto foto" id="producto-foto"></div>
+            <ul class="miniaturas" id="producto-miniaturas"></ul>
+          </div>
+          <div class="detalle-info">
+            <p class="etiqueta" id="producto-categoria" hidden></p>
+            <h2 id="producto-titulo"></h2>
+            <p class="precio" id="producto-precio"></p>
+            <p class="aviso" id="producto-aviso" hidden></p>
+            <p class="descripcion" id="producto-descripcion"></p>
+
+            <fieldset class="tallas" id="producto-tallas-campo" hidden>
+              <legend>Talla</legend>
+              <div class="chips" id="producto-tallas"></div>
+            </fieldset>
+
+            <div class="cantidad-campo">
+              <span class="cantidad-etiqueta" id="producto-cantidad-etiqueta">Cantidad</span>
+              <div class="stepper" role="group" aria-labelledby="producto-cantidad-etiqueta">
+                <button type="button" class="stepper-btn" id="producto-menos" aria-label="Una pieza menos">−</button>
+                <input type="number" id="producto-cantidad" min="1" step="1" inputmode="numeric" value="1" aria-label="Cantidad" />
+                <button type="button" class="stepper-btn" id="producto-mas" aria-label="Una pieza más">+</button>
+              </div>
+            </div>
+
+            <p class="error" id="producto-error" role="alert" hidden></p>
+
+            <div class="detalle-acciones">
+              <button type="button" class="btn btn-compra" id="producto-agregar">Agregar al carrito</button>
+              <a class="btn btn-secundario" id="producto-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Consultar por WhatsApp</a>
+            </div>
+            <ul class="detalle-notas" id="producto-notas"></ul>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================= Carrito ================= -->
+    <dialog id="dlg-carrito" class="dlg dlg-lateral" aria-labelledby="carrito-titulo">
+      <div class="dlg-cuerpo dlg-columna">
+        <header class="dlg-cabeza">
+          <h2 id="carrito-titulo">Tu carrito</h2>
+          <button type="button" class="cerrar" data-cerrar aria-label="Cerrar carrito">×</button>
+        </header>
+
+        <p class="aviso aviso-carrito" id="carrito-aviso" role="status" hidden></p>
+        <ul class="carrito-lista" id="carrito-lista"></ul>
+        <div class="vacio" id="carrito-vacio" hidden>
+          <p class="vacio-titulo">Tu carrito está vacío</p>
+          <p>Agrega productos del catálogo para armar tu pedido.</p>
+        </div>
+
+        <footer class="carrito-pie" id="carrito-pie">
+          <p class="total"><span>Total</span><strong id="carrito-total">$0.00</strong></p>
+          <button type="button" class="btn btn-compra btn-ancho" id="btn-continuar">Continuar con el pedido</button>
+          <button type="button" class="btn btn-secundario btn-ancho" data-cerrar>Seguir comprando</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- ================= Datos de entrega y pedido ================= -->
+    <dialog id="dlg-pedido" class="dlg" aria-labelledby="pedido-titulo">
+      <form class="dlg-cuerpo formulario" id="form-pedido" novalidate>
+        <header class="dlg-cabeza">
+          <h2 id="pedido-titulo">Finalizar pedido</h2>
+          <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+        </header>
+
+        <fieldset class="opciones" id="pedido-metodo">
+          <legend>¿Cómo quieres recibirlo?</legend>
+          <label class="opcion">
+            <input type="radio" name="metodo" value="pickup" />
+            <span><strong>Pick Up</strong><small>Lo recoges en un punto de entrega</small></span>
+          </label>
+          <label class="opcion">
+            <input type="radio" name="metodo" value="envio" checked />
+            <span><strong>Envío</strong><small>Te lo llevamos a tu domicilio</small></span>
+          </label>
+        </fieldset>
+
+        <div class="campos">
+          <div class="campo">
+            <label for="pedido-nombre">Nombre</label>
+            <input id="pedido-nombre" name="nombre" required maxlength="120" autocomplete="name" placeholder="Tu nombre completo" />
+          </div>
+          <div class="campo">
+            <label for="pedido-telefono">Teléfono</label>
+            <input id="pedido-telefono" name="telefono" type="tel" inputmode="tel" required maxlength="25" autocomplete="tel" placeholder="10 dígitos" />
+          </div>
+        </div>
+
+        <!-- Pick Up -->
+        <div class="campos" id="campos-pickup" hidden>
+          <div class="campo">
+            <label for="pedido-sucursal">Punto de entrega</label>
+            <select id="pedido-sucursal" name="sucursal_id" class="select" required></select>
+          </div>
+          <div class="campo">
+            <label for="pedido-fecha">Día para recoger</label>
+            <input id="pedido-fecha" name="fecha" type="date" required />
+          </div>
+        </div>
+
+        <!-- Envío -->
+        <div class="campos" id="campos-envio">
+          <div class="campo campo-ancho">
+            <label for="pedido-calle">Calle</label>
+            <input id="pedido-calle" name="calle" required maxlength="120" autocomplete="address-line1" placeholder="Av. Revolución" />
+          </div>
+          <div class="campo">
+            <label for="pedido-numero">Número</label>
+            <input id="pedido-numero" name="numero" required maxlength="20" autocomplete="off" placeholder="123" />
+          </div>
+          <div class="campo">
+            <label for="pedido-colonia">Colonia</label>
+            <input id="pedido-colonia" name="colonia" required maxlength="120" autocomplete="address-line2" placeholder="Centro" />
+          </div>
+          <div class="campo">
+            <label for="pedido-ciudad">Ciudad y estado</label>
+            <input id="pedido-ciudad" name="ciudad" required maxlength="120" autocomplete="address-level2" placeholder="Tijuana, Baja California" />
+          </div>
+          <div class="campo">
+            <label for="pedido-cp">Código postal</label>
+            <input id="pedido-cp" name="codigo_postal" required inputmode="numeric" maxlength="5" pattern="[0-9]{5}" autocomplete="postal-code" placeholder="22000" />
+          </div>
+          <div class="campo campo-ancho">
+            <label for="pedido-referencias">Referencias</label>
+            <input id="pedido-referencias" name="referencias" maxlength="200" autocomplete="off" placeholder="Opcional: casa azul, portón negro…" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="pedido-notas">Notas</label>
+          <textarea id="pedido-notas" name="notas" rows="2" maxlength="500" placeholder="Opcional: indicaciones para tu pedido"></textarea>
+        </div>
+
+        <section class="resumen" aria-labelledby="resumen-titulo">
+          <h3 id="resumen-titulo">Resumen</h3>
+          <ul class="resumen-lista" id="pedido-resumen"></ul>
+          <p class="total"><span>Total</span><strong id="pedido-total">$0.00</strong></p>
+          <p class="nota" id="pedido-nota"></p>
+        </section>
+
+        <!-- Trampa para robots: una persona no ve este campo y lo deja vacío. -->
+        <div class="trampa" aria-hidden="true">
+          <label for="pedido-sitio-web">No llenes este campo</label>
+          <input id="pedido-sitio-web" type="text" name="sitio_web" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- Verificación de Cloudflare Turnstile (solo si está activada en Vercel). -->
+        <div id="pedido-turnstile" class="turnstile" hidden></div>
+
+        <p class="error" id="pedido-error" role="alert" hidden></p>
+
+        <footer class="dlg-pie">
+          <button type="button" class="btn btn-secundario" data-cerrar>Volver</button>
+          <button type="submit" class="btn btn-compra" id="pedido-enviar">Hacer pedido</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- ================= Pedido realizado ================= -->
+    <dialog id="dlg-confirmacion" class="dlg" aria-labelledby="confirmacion-titulo">
+      <div class="dlg-cuerpo confirmacion">
+        <span class="confirmacion-marca" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+        </span>
+        <h2 id="confirmacion-titulo">¡Pedido recibido!</h2>
+        <p>Guarda tu código para consultar el estado de tu pedido:</p>
+        <p class="codigo" id="confirmacion-codigo"></p>
+        <dl class="datos" id="confirmacion-datos"></dl>
+        <p class="nota" id="confirmacion-nota"></p>
+        <div class="detalle-acciones">
+          <button type="button" class="btn btn-secundario" id="confirmacion-copiar">Copiar código</button>
+          <a class="btn btn-secundario" id="confirmacion-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Avisar por WhatsApp</a>
+          <button type="button" class="btn btn-primario" data-cerrar>Seguir comprando</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================= Seguimiento de pedido ================= -->
+    <dialog id="dlg-seguimiento" class="dlg" aria-labelledby="seguimiento-titulo">
+      <div class="dlg-cuerpo formulario">
+        <header class="dlg-cabeza">
+          <h2 id="seguimiento-titulo">Rastrear pedido</h2>
+          <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+        </header>
+        <form id="form-seguimiento" class="campos" novalidate>
+          <div class="campo">
+            <label for="seguimiento-codigo">Código del pedido</label>
+            <input id="seguimiento-codigo" name="codigo" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JB-XXXXXXXX" />
+          </div>
+          <div class="campo">
+            <label for="seguimiento-telefono">Teléfono con el que pediste</label>
+            <input id="seguimiento-telefono" name="telefono" type="tel" inputmode="tel" required maxlength="25" autocomplete="tel" placeholder="10 dígitos" />
+          </div>
+          <div class="campo campo-ancho">
+            <button type="submit" class="btn btn-primario btn-ancho" id="seguimiento-enviar">Consultar</button>
+          </div>
+        </form>
+        <p class="error" id="seguimiento-error" role="alert" hidden></p>
+        <div class="seguimiento-resultado" id="seguimiento-resultado" hidden></div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="estado">Esta página necesita JavaScript para funcionar.</p>
+    </noscript>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
