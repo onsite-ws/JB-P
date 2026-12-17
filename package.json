@@ -1,0 +1,16 @@
+{
+  "name": "joybox-tienda",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tienda en línea de Joybox (HTML + funciones de Vercel + Neon), conectada al inventario de la plataforma de pedidos",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npx vercel dev"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.0"
+  }
+}
